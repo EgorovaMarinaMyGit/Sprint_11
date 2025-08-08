@@ -34,7 +34,12 @@ class TestEditAd:
         response, status_code, id_ad = ad.create_ad(headers_1, files_1)
 
         # создаём второго пользователя и логинимся
-        email, login, access_token_2 = login_user_fixture
+        response, status_code, email, password = ad.create_user_success()
+        params = {
+            "email": email,
+            "password": password
+        }
+        access_token_2 = ad.user_login_success(params)
         headers_2 = {
             'Authorization': f'Bearer {access_token_2}'
         }

@@ -19,6 +19,7 @@ def create_user_fixture():
         "submitPassword": password
     }
     response = requests.post(f'{BASE_URL}{REGISTER_URL}', data=params)
+    assert response.status_code in [200, 201], f"Registration failed with status code {response.status_code}: {response.text}"
     return email, password
 
 
